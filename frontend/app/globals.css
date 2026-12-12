@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body { height: 100%; }
+
+body {
+  @apply bg-ink-950 text-zinc-100;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Patrón sutil de fondo, como el doodle de WhatsApp */
+.chat-canvas {
+  background-color: theme(colors.ink.950);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Scrollbar discreto */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { @apply bg-ink-700 rounded-full; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+.prose-chat p { margin: 0 0 .35rem; }
+.prose-chat p:last-child { margin-bottom: 0; }
+.prose-chat code {
+  @apply bg-black/40 px-1 py-.5 rounded text-[.82em] font-mono;
+}
+.prose-chat pre {
+  @apply bg-black/50 rounded-lg p-3 my-2 overflow-x-auto text-[.8rem] leading-relaxed;
+}
+.prose-chat pre code { @apply bg-transparent p-0; }
+.prose-chat a { @apply text-cog-400 underline underline-offset-2; }
+.prose-chat ul { @apply pl-4 my-1 list-disc; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
